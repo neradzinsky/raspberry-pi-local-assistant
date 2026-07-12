@@ -8,7 +8,10 @@ ROOT=/opt/local-assistant
 DATA=/var/lib/local-assistant
 
 apt-get update
-apt-get install -y docker.io docker-compose-plugin git python3 cage chromium
+apt-get install -y docker.io git python3 curl openssl cage chromium
+if ! docker compose version >/dev/null 2>&1; then
+  apt-get install -y docker-compose-plugin || apt-get install -y docker-compose-v2
+fi
 id -u assistant >/dev/null 2>&1 || useradd --create-home --shell /bin/bash assistant
 usermod -aG docker assistant
 install -d -m 0755 "$ROOT" "$ROOT/releases" "$DATA/data" "$DATA/models" "$DATA/backups"
