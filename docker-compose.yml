@@ -1,0 +1,39 @@
+services:
+  assistant:
+    build: .
+    restart: unless-stopped
+    env_file: ${ASSISTANT_ENV_FILE:-.env}
+    environment:
+      DATA_DIR: /data
+      SYSFS_ROOT: /host-sys
+    ports:
+      - "${APP_BIND:-0.0.0.0}:${APP_PORT:-8000}:8000"
+    volumes:
+      - ${ASSISTANT_DATA_DIR:-/var/lib/local-assistant/data}:/data
+      - /sys:/host-sys:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - model
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+
+  model:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    restart: unless-stopped
+    command:
+      - --model
+      - /models/${MODEL_FILENAME:-qwen2.5-1.5b-instruct-q4_k_m.gguf}
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
+      - --ctx-size
+      - "2048"
+      - --parallel
+      - "1"
+    volumes:
+      - ${ASSISTANT_MODELS_DIR:-/var/lib/local-assistant/models}:/models:ro

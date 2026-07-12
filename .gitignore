@@ -1,0 +1,13 @@
+.env
+.agents/
+.codex/
+.git-local/
+artifacts/
+__pycache__/
+.venv/
+.pytest_cache/
+*.pyc
+data/
+models/
+releases/
+backups/

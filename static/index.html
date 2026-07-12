@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Local Assistant</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header>
+        <div><p class="eyebrow">LOCAL · PRIVATE · OFFLINE-FIRST</p><h1>Assistant</h1></div>
+        <button class="status" id="system-status" aria-label="Show Raspberry Pi status">Checking…</button>
+      </header>
+      <section class="chat" id="chat" aria-live="polite">
+        <article class="message assistant"><p>Hi. I can chat locally, save notes with “remember…”, and show Pi status.</p></article>
+      </section>
+      <form id="chat-form" class="composer">
+        <label class="sr-only" for="message">Message</label>
+        <textarea id="message" rows="2" maxlength="4000" placeholder="Ask something, or say “remember…”"></textarea>
+        <div class="compose-actions"><button id="send" type="submit">Send</button><button id="stop" type="button" hidden>Stop</button></div>
+      </form>
+      <nav>
+        <button id="history-button">History</button>
+        <button id="notes-button">Notes</button>
+        <button id="admin-button">Admin</button>
+      </nav>
+    </main>
+
+    <dialog id="history-dialog"><section class="dialog-content"><button class="close" data-close="history-dialog">×</button><h2>Conversations</h2><div id="history-list"></div></section></dialog>
+    <dialog id="notes-dialog"><section class="dialog-content"><button class="close" data-close="notes-dialog">×</button><h2>Notes</h2><form id="note-form"><textarea id="note-content" rows="3" placeholder="Save a note"></textarea><button>Save note</button></form><div id="notes-list"></div></section></dialog>
+    <dialog id="admin-dialog"><section class="dialog-content"><button class="close" data-close="admin-dialog">×</button><h2>Admin</h2><div id="login-panel"><p>Enter the administrator password.</p><form id="login-form"><input id="admin-password" type="password" autocomplete="current-password" placeholder="Password" /><button>Unlock</button></form></div><div id="admin-panel" hidden><div id="deploy-status"></div><div class="admin-actions"><button id="check-updates">Check updates</button><button id="deploy-update">Deploy tag</button><button id="rollback">Rollback</button><button id="restart">Restart app</button><button id="view-logs">View logs</button><a id="export-data" href="/api/admin/export">Export backup</a><label class="restore-label">Restore backup<input id="restore-file" type="file" accept=".db,application/x-sqlite3" hidden /></label></div><pre id="admin-output"></pre></div></section></dialog>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

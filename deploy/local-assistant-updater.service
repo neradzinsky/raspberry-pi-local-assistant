@@ -1,0 +1,19 @@
+[Unit]
+Description=Local Assistant host updater
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/local-assistant
+EnvironmentFile=/etc/local-assistant/updater.env
+ExecStart=/usr/bin/python3 /opt/local-assistant/current/deploy/updater.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+
