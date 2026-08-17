@@ -72,6 +72,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def home() -> FileResponse:
         return FileResponse(static_dir / "index.html")
 
+    @app.get("/game", include_in_schema=False)
+    async def game() -> FileResponse:
+        return FileResponse(static_dir / "game.html")
+
     @app.get("/api/health")
     async def health() -> dict:
         return {"status": "ok", "model_ready": await model.healthy()}
