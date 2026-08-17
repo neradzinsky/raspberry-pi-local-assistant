@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Worktable Setup</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <link rel="stylesheet" href="/static/game.css" />
+  </head>
+  <body class="game-body">
+    <main class="game-shell">
+      <header>
+        <div>
+          <p class="eyebrow">WORKTABLE MANAGEMENT</p>
+          <h1>Set up your desk</h1>
+        </div>
+        <a class="status" href="/">← Back</a>
+      </header>
+
+      <p class="game-hint">Drag items onto the 10 × 20 grid. Drag a placed item off the grid to remove it. Double-tap a placed item to rotate it.</p>
+
+      <div class="game-toolbar">
+        <div class="game-progress" id="game-progress">0 / 0 placed</div>
+        <div class="game-timer" id="game-timer">0:00</div>
+        <button id="auto-arrange" type="button">Auto-arrange</button>
+        <button id="reset-layout" type="button">Reset</button>
+      </div>
+
+      <div class="grid-wrap" id="grid-wrap">
+        <div class="grid" id="grid"></div>
+      </div>
+
+      <section class="palette" id="palette" aria-label="Items to place">
+        <h2>Items</h2>
+        <div class="palette-list" id="palette-list"></div>
+      </section>
+
+      <div class="win-banner" id="win-banner" hidden>Desk complete! 🎉 <span id="win-time"></span></div>
+    </main>
+    <script src="/static/game.js"></script>
+  </body>
+</html>
